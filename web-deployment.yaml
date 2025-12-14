@@ -13,7 +13,7 @@ metadata:
   uid: 8ec781d7-150e-4308-bac7-80ed798a8af7
 spec:
   progressDeadlineSeconds: 600
-  replicas: 10
+  replicas: 3
   revisionHistoryLimit: 10
   selector:
     matchLabels:
