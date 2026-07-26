@@ -6,6 +6,8 @@ The goal of this course was to build a solid, practical understanding of Kuberne
 
 All assignments were completed locally using **Minikube**.
 
+📚 For the full, lesson-by-lesson course notes (with explanations, commands, and YAML snippets), see [COURSE-NOTES.md](COURSE-NOTES.md).
+
 ---
 
 ## 🧠 What I Learned
@@ -84,7 +86,7 @@ Each file in this repository represents a Kubernetes resource created during the
 
 ---
 
-## � Prerequisites
+## 📋 Prerequisites
 
 Before running this project locally, you need:
 
@@ -95,7 +97,7 @@ Before running this project locally, you need:
 
 ---
 
-## �🚀 How to Run Locally (High Level)
+## 🚀 How to Run Locally (High Level)
 
 > This repo assumes Minikube and kubectl are already installed.
 
@@ -116,12 +118,18 @@ Before running this project locally, you need:
    minikube tunnel -c
    ```
 
-4. Update `/etc/hosts` (or Windows hosts file):
+4. Get the Gateway IP and add it to `/etc/hosts` (or the Windows hosts file, for WSL):
+
+   ```bash
+   kubectl get gateway app-gateway -o custom-columns="IP:.status.addresses[0].value" --no-headers
+   ```
 
    ```
-   127.0.0.1 synchat.internal
-   127.0.0.1 synchatapi.internal
+   <gateway-ip> synchat.internal
+   <gateway-ip> synchatapi.internal
    ```
+
+   (This is typically `127.0.0.1` when using `minikube tunnel --bind-address="127.0.0.1"`, but check the actual value first.)
 
 5. Access the application:
 
